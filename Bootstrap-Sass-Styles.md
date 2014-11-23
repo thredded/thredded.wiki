@@ -2,21 +2,10 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
 
 ```sass
 .thredded-page
-  // Utility classes  
-  .show-for-small
-    @extend .visible-xs
   // Navigation breadcrumbs
   .breadcrumbs
     @extend .breadcrumb
     margin-bottom: 6px
-  // Currently online list
-  .online
-    > h3
-      font-size: $font-size-small
-      margin: 0
-      display: inline-block
-    ul
-      @extend .list-inline
   // Public / private tabs, new topic buttons, and search
   .topic_nav
     // Public / Private Topic tabs
@@ -39,26 +28,15 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
     .input-search
       display: inline-block
       width: auto
-  // Form styles
-  input[type="text"], input[type="search"], select, textarea
-    @extend .form-control
-  input[type="submit"]
-    @extend .btn, .btn-primary
-  .forms ul
-    @extend .list-unstyled
-    > .title > label
-      @extend .sr-only
-    > .locked, > .sticky
+  // Currently online list
+  .online
+    > h3
+      font-size: $font-size-small
+      margin: 0
       display: inline-block
-    > .sticky
-      margin-left: 5px
-    > .submit
-      margin-top: 15px
-    > .private_users
-      margin: 10px 0
-      .select2-input
-        min-width: 320px
-  // topic list item
+    ul
+      @extend .list-inline  
+  // Topic list item
   article.topic
     padding: 5px 11px
     > .post_count
@@ -73,11 +51,11 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
       @extend .h4
     &:nth-child(odd)
       background-color: $table-bg-accent
-  // posts#show topic header
+  // Topics#show header
   section.topic > header > h1
     @extend .h2
     margin-top: 0
-  // a post in a topic
+  // A post in a topic
   article.post
     border-top: 1px solid $table-border-color
     line-height: $line-height-computed
@@ -113,6 +91,25 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
       content: " "
       display: block
       clear: left
+// Form styles
+  input[type="text"], input[type="search"], select, textarea
+    @extend .form-control
+  input[type="submit"]
+    @extend .btn, .btn-primary
+  .forms ul
+    @extend .list-unstyled
+    > .title > label
+      @extend .sr-only
+    > .locked, > .sticky
+      display: inline-block
+    > .sticky
+      margin-left: 5px
+    > .submit
+      margin-top: 15px
+    > .private_users
+      margin: 10px 0
+      .select2-input
+        min-width: 320px
   // Yes/No question, such as "No private topic exists, create one? Yes / No"
   .question
     display: inline-block
@@ -127,6 +124,9 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
           @extend .btn, .btn-primary
         &.no
           margin-left: 15px
+  // Utility classes  
+  .show-for-small
+    @extend .visible-xs
 
 // Active tab styles
 // Sass can't extend nested selectors, so copy the styles from .nav-tabs > .active
