@@ -2,15 +2,14 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
 
 ```sass
 .thredded-page
+  // Utility classes  
   .show-for-small
     @extend .visible-xs
-  input[type="text"], input[type="search"], select, textarea
-    @extend .form-control
-  input[type="submit"]
-    @extend .btn, .btn-primary
+  // Navigation breadcrumbs
   .breadcrumbs
     @extend .breadcrumb
     margin-bottom: 6px
+  // Currently online list
   .online
     > h3
       font-size: $font-size-small
@@ -18,6 +17,7 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
       display: inline-block
     ul
       @extend .list-inline
+  // Public / private tabs, new topic buttons, and search
   .topic_nav
     > .actions
       float: right
@@ -36,6 +36,11 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
     .input-search
       display: inline-block
       width: auto
+  // Form styles
+  input[type="text"], input[type="search"], select, textarea
+    @extend .form-control
+  input[type="submit"]
+    @extend .btn, .btn-primary
   .forms ul
     @extend .list-unstyled
     > .title > label
@@ -50,19 +55,7 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
       margin: 10px 0
       .select2-input
         min-width: 320px
-  .question
-    display: inline-block
-    padding: 20px
-    margin-top: 10px
-    @extend .alert, .alert-info
-    p.a
-      text-align: center
-      > a
-        color: darken(saturate($brand-primary, 18%), 20%)
-        &.yes
-          @extend .btn, .btn-primary
-        &.no
-          margin-left: 15px
+  // topic list item
   article.topic
     padding: 5px 11px
     > .post_count
@@ -77,22 +70,24 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
       @extend .h4
     &:nth-child(odd)
       background-color: $table-bg-accent
+  // posts#show topic header
   section.topic > header > h1
     @extend .h2
     margin-top: 0
+  // a post in a topic
   article.post
     border-top: 1px solid $table-border-color
     line-height: $line-height-computed
     padding: 15px 0
+    // make "header" a fixed-size left column
     > header
-      // make "header" a fixed-size left column
       float: left
       margin-right: 15px
       width: 128px
       @media (max-width: $screen-xs-max)
         width: 64px
+      // size the avatars to avoid content reflow on load
       > img
-        // size images to avoid content reflow on load
         width: 128px
         height: 128px
         @media (max-width: $screen-xs-max)
@@ -104,7 +99,7 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
         > abbr
           border: none
           display: block
-      // place username above avatar
+      // place username above the avatar
       display: table
       > img
         display: table-footer-group
@@ -115,8 +110,23 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
       content: " "
       display: block
       clear: left
+  // Yes/No question, such as "No private topic exists, create one? Yes / No"
+  .question
+    display: inline-block
+    padding: 20px
+    margin-top: 10px
+    @extend .alert, .alert-info
+    p.a
+      text-align: center
+      > a
+        color: darken(saturate($brand-primary, 18%), 20%)
+        &.yes
+          @extend .btn, .btn-primary
+        &.no
+          margin-left: 15px
 
-// can't extend nested selectors in Sass, so copy the styles :(
+// Active tab styles
+// Sass can't extend nested selectors, so copy the styles from .nav-tabs > .active
 #thredded_private_topics_index .private_topic_list > a,
 #thredded_topics_index .topic_list > a
   &, &:hover, &:focus
