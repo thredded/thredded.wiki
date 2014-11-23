@@ -91,7 +91,7 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
       content: " "
       display: block
       clear: left
-// Form styles
+  // Form styles
   input[type="text"], input[type="search"], select, textarea
     @extend .form-control
   input[type="submit"]
