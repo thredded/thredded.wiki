@@ -6,11 +6,15 @@ require 'set'
 # Copy Forem data to Thredded
 # Caveats:
 # * Incompatible categories: Forem categories are site-wide, but Thredded categories are per Messageboard
-# * To be figured out: roles, moderation, notifications
+# * To be figured out: user details, roles, moderation, notifications
 class ForemToThredded < ActiveRecord::Migration
   def up
     begin
-      [Thredded::Messageboard, Thredded::Topic, Thredded::Post].each { |klass| klass.record_timestamps = false }
+      # Disable all timestamp handling
+      ActiveRecord::Base.record_timestamps = false
+      # Rails 4.1 has .no_touching, but 4.0 does not
+      original_touch = ActiveRecord::Base.instance_method(:touch)
+      ActiveRecord::Base.send(:define_method, :touch) { |*| }
 
       forem_data = %i(
         categories forums groups memberships moderator_groups posts subscriptions topics views
@@ -31,8 +35,8 @@ class ForemToThredded < ActiveRecord::Migration
         }
         say "Created #{boards.size} Messageboards"
         say 'Copying Topics...'
-        forem_posts_by_topic = forem_data[:posts].group_by {|p| p['topic_id']}
-        topics = forem_data[:topics].reject { |t| t['state'] == 'spam' }.inject({}) { |h, t|
+        forem_posts_by_topic = forem_data[:posts].group_by { |p| p['topic_id'] }
+        topics               = forem_data[:topics].reject { |t| t['state'] == 'spam' }.inject({}) { |h, t|
           h.update(
               t['id'] => Thredded::Topic.create!(
                   messageboard_id: boards[t['forum_id']].id,
@@ -81,7 +85,9 @@ class ForemToThredded < ActiveRecord::Migration
         topics.each { |_k, v| Thredded::Topic.reset_counters(v.id, :posts) }
       end
     ensure
-      [Thredded::Messageboard, Thredded::Topic, Thredded::Post].each { |klass| klass.record_timestamps = true }
+      # Re-enable timestamp handling
+      ActiveRecord::Base.record_timestamps = true
+      ActiveRecord::Base.send(:define_method, :touch, original_touch)
     end
   end
 
