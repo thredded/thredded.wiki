@@ -1,4 +1,4 @@
-Below is a basic theme for apps using [bootstrap-sass](https://github.com/twbs/bootstrap-sass): 
+Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/twbs/bootstrap-sass): 
 
 ```sass
 .thredded-page
