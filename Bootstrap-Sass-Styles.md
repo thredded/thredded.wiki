@@ -6,7 +6,7 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
   .breadcrumbs
     @extend .breadcrumb
     margin-bottom: 6px
-  // Public / private tabs, new topic buttons, and search
+  // Navigation: Public / Private Topic tabs, New Topic buttons, and Keyword Search
   .topic_nav
     // Public / Private Topic tabs
     > .listings
@@ -28,7 +28,7 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
     .input-search
       display: inline-block
       width: auto
-  // Currently online list
+  // Currently Online list
   .online
     > h3
       font-size: $font-size-small
