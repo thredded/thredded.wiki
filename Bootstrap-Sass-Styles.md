@@ -1,5 +1,5 @@
 Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/twbs/bootstrap-sass).
-Thredded uses Kaminari for pagination, so you may also want to use [kaminari-bootstrap](https://github.com/mcasimir/kaminari-bootstrap).
+Thredded uses [Kaminari](https://github.com/amatsuda/kaminari) gem for pagination, so you may also want to use [kaminari-bootstrap](https://github.com/mcasimir/kaminari-bootstrap).
 
 ```sass
 .thredded-page
