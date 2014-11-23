@@ -19,6 +19,13 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
       @extend .list-inline
   // Public / private tabs, new topic buttons, and search
   .topic_nav
+    // Public / Private Topic tabs
+    > .listings
+      @extend .nav, .nav-tabs
+      display: inline-block
+      a > span
+        @extend .badge
+    // New Topic / New Private Topic
     > .actions
       float: right
       list-style: none
@@ -28,11 +35,7 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
         display: inline-block
         > a
           @extend .btn, .btn-info
-    > .listings
-      @extend .nav, .nav-tabs
-      display: inline-block
-      a > span
-        @extend .badge
+    // Keyword Search
     .input-search
       display: inline-block
       width: auto
