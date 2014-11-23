@@ -17,7 +17,8 @@ class ForemToThredded < ActiveRecord::Migration
       ActiveRecord::Base.send(:define_method, :touch) { |*| }
 
       forem_data = %i(
-        categories forums groups memberships moderator_groups posts subscriptions topics views
+        categories forums groups memberships moderator_groups 
+        posts subscriptions topics views
       ).inject({}) { |h, k|
         h.update k => connection.select_all("SELECT * FROM forem_#{k}")
       }
@@ -36,7 +37,7 @@ class ForemToThredded < ActiveRecord::Migration
         say "Created #{boards.size} Messageboards"
         say 'Copying Topics...'
         forem_posts_by_topic = forem_data[:posts].group_by { |p| p['topic_id'] }
-        topics               = forem_data[:topics].reject { |t| t['state'] == 'spam' }.inject({}) { |h, t|
+        topics = forem_data[:topics].reject { |t| t['state'] == 'spam' }.inject({}) { |h, t|
           h.update(
               t['id'] => Thredded::Topic.create!(
                   messageboard_id: boards[t['forum_id']].id,
