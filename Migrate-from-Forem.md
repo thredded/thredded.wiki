@@ -5,7 +5,7 @@ require 'set'
 
 # Copy Forem data to Thredded
 # Caveats:
-# * Incompatible categories: Forem categories are site-wide, but Thredded categories are per Messageboard
+# * Incompatible categories: Forem ones are site-wide, but Thredded ones are per board
 # * To be figured out: roles, notifications
 class ForemToThredded < ActiveRecord::Migration
   def up
