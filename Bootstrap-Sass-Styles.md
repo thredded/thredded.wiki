@@ -81,7 +81,7 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
     @extend .h2
     margin-top: 0
   article.post
-    @extend .border-top
+    border-top: 1px solid $table-border-color
     line-height: $line-height-computed
     padding: 15px 0
     > header
