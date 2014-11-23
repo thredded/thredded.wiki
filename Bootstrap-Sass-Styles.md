@@ -85,26 +85,31 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
     line-height: $line-height-computed
     padding: 15px 0
     > header
+      // make "header" a fixed-size left column
       float: left
       margin-right: 15px
-      // place username above avatar
-      display: table
       width: 128px
       @media (max-width: $screen-xs-max)
         width: 64px
       > img
-        display: table-footer-group
+        // size images to avoid content reflow on load
         width: 128px
         height: 128px
         @media (max-width: $screen-xs-max)
           width: 64px
           height: 64px
+      // username and timestamp styles
       > cite
-        display: table-header-group
         word-break: break-all
         > abbr
           border: none
           display: block
+      // place username above avatar
+      display: table
+      > img
+        display: table-footer-group
+      > cite
+        display: table-header-group
     // clearfix left
     &:after
       content: " "
