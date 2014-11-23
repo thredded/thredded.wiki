@@ -111,7 +111,6 @@ Below is a basic theme for apps using [Bootstrap for Sass](https://github.com/tw
       display: block
       clear: left
 
-
 // can't extend nested selectors in Sass, so copy the styles :(
 #thredded_private_topics_index .private_topic_list > a,
 #thredded_topics_index .topic_list > a
