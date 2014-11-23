@@ -1,0 +1,124 @@
+Below is a basic theme for apps using [bootstrap-sass](https://github.com/twbs/bootstrap-sass): 
+
+```sass
+.thredded-page
+  .show-for-small
+    @extend .visible-xs
+  input[type="text"], input[type="search"], select, textarea
+    @extend .form-control
+  input[type="submit"]
+    @extend .btn, .btn-primary
+  .breadcrumbs
+    @extend .breadcrumb
+    margin-bottom: 6px
+  .online
+    > h3
+      font-size: $font-size-small
+      margin: 0
+      display: inline-block
+    ul
+      @extend .list-inline
+  .topic_nav
+    > .actions
+      float: right
+      list-style: none
+      padding-left: 0
+      margin-bottom: 0
+      > li
+        display: inline-block
+        > a
+          @extend .btn, .btn-info
+    > .listings
+      @extend .nav, .nav-tabs
+      display: inline-block
+      a > span
+        @extend .badge
+    .input-search
+      display: inline-block
+      width: auto
+  .forms ul
+    @extend .list-unstyled
+    > .title > label
+      @extend .sr-only
+    > .locked, > .sticky
+      display: inline-block
+    > .sticky
+      margin-left: 5px
+    > .submit
+      margin-top: 15px
+    > .private_users
+      margin: 10px 0
+      .select2-input
+        min-width: 320px
+  .question
+    display: inline-block
+    padding: 20px
+    margin-top: 10px
+    @extend .alert, .alert-info
+    p.a
+      text-align: center
+      > a
+        color: darken(saturate($brand-primary, 18%), 20%)
+        &.yes
+          @extend .btn, .btn-primary
+        &.no
+          margin-left: 15px
+  article.topic
+    padding: 5px 11px
+    > .post_count
+      @extend .badge
+      display: inline-block
+      margin-right: 5px
+      margin-top: 1px
+    &.unread > .post_count
+      @extend .alert-info
+    > h1
+      display: inline-block
+      @extend .h4
+    &:nth-child(odd)
+      background-color: $table-bg-accent
+  section.topic > header > h1
+    @extend .h2
+    margin-top: 0
+  article.post
+    @extend .border-top
+    line-height: $line-height-computed
+    padding: 15px 0
+    > header
+      float: left
+      margin-right: 15px
+      // place username above avatar
+      display: table
+      width: 128px
+      @media (max-width: $screen-xs-max)
+        width: 64px
+      > img
+        display: table-footer-group
+        width: 128px
+        height: 128px
+        @media (max-width: $screen-xs-max)
+          width: 64px
+          height: 64px
+      > cite
+        display: table-header-group
+        word-break: break-all
+        > abbr
+          border: none
+          display: block
+    // clearfix left
+    &:after
+      content: " "
+      display: block
+      clear: left
+
+
+// can't extend nested selectors in Sass, so copy the styles :(
+#thredded_private_topics_index .private_topic_list > a,
+#thredded_topics_index .topic_list > a
+  &, &:hover, &:focus
+    color: $nav-tabs-active-link-hover-color
+    background-color: $nav-tabs-active-link-hover-bg
+    border: 1px solid $nav-tabs-active-link-hover-border-color
+    border-bottom-color: transparent
+    cursor: default
+```
