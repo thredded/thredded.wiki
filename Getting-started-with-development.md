@@ -1,5 +1,5 @@
 * Clone the repo: `git clone https://github.com/jayroh/thredded.git`
-* The most active branch right now is `jro-base-theme`. Check that branch out first.
+* The most active branch right now is `v0.1.0`. Create feature branches, and rebase often, off of that branch.
 * If you don't want test against, or use, mysql (or postgresql for that matter) - comment out the mysql2 (or postgres) requirement in `thredded.gemspec`
 
   ```ruby
