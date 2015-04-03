@@ -13,11 +13,15 @@
   rake db:create db:migrate
   RAILS_ENV=test rake db:create db:migrate
   ```
-
+* Seed the database so you have some data to play with:
+  
+  ```sh
+  rake dev:seed
+  ```
 * At this point everything is ready to run. The following will spin up a server against the dummy app in `spec/dummy`
 
   ```sh
-  rake dev
+  rake dev:server
   ```
 
 ### URLs of Interest
