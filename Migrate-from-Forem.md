@@ -60,7 +60,6 @@ class ForemToThredded < ActiveRecord::Migration
               p['id'] => Thredded::Post.create!(
                   user_id:         p['user_id'],
                   messageboard_id: topic.messageboard_id,
-                  postable_type:   'Thredded::Topic',
                   postable_id:     topic.id,
                   created_at:      p['created_at'],
                   updated_at:      p['updated_at'],
@@ -71,13 +70,11 @@ class ForemToThredded < ActiveRecord::Migration
         say "Created #{posts.size} Posts"
 
         say 'Creating UserDetails'
-        admin_ids = Set.new Thredded.user_class.where(forem_admin: true).pluck(:id)
+        rename_column Thredded.user_class.table_name, :forem_admin, :thredded_admin
         posts.values.group_by(&:user_id).each do |user_id, user_posts|
           user_detail = Thredded::UserDetail.create!(
               user_id:            user_id,
-              latest_activity_at: user_posts.max_by(&:created_at).created_at,
-              superadmin:         admin_ids.include?(user_id)
-          )
+              latest_activity_at: user_posts.max_by(&:created_at).created_at)
           Thredded::UserDetail.reset_counters(user_detail.id, :topics, :posts)
         end
 
