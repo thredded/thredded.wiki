@@ -23,14 +23,16 @@ class ForemToThredded < ActiveRecord::Migration
         h.update k => connection.select_all("SELECT * FROM forem_#{k}")
       }
       transaction do
+        now = Time.zone.now
         say 'Copying Messageboards...'
         boards = forem_data[:forums].inject({}) { |h, f|
           h.update(
               f['id'] => Thredded::Messageboard.create!(
-                  name:               f['name'],
-                  description:        f['description'],
-                  posting_permission: 'logged_in',
-                  slug:               f['slug']
+                  name:        f['name'],
+                  description: f['description'],
+                  slug:        f['slug']
+                  created_at:  now,
+                  updated_at:  now
               )
           )
         }
@@ -38,6 +40,7 @@ class ForemToThredded < ActiveRecord::Migration
         say 'Copying Topics...'
         forem_posts_by_topic = forem_data[:posts].group_by { |p| p['topic_id'] }
         topics = forem_data[:topics].reject { |t| t['state'] == 'spam' }.inject({}) { |h, t|
+          last_post = forem_posts_by_topic[t['id']].max_by { |p| p['created_at'] }
           h.update(
               t['id'] => Thredded::Topic.create!(
                   messageboard_id: boards[t['forum_id']].id,
@@ -47,8 +50,8 @@ class ForemToThredded < ActiveRecord::Migration
                   sticky:          t['pinned'],
                   locked:          t['locked'],
                   created_at:      t['created_at'],
-                  updated_at:      t['last_post_at'],
-                  last_user_id:    forem_posts_by_topic[t['id']].max_by { |p| p['created_at'] }['user_id']
+                  updated_at:      last_post['created_at'],
+                  last_user_id:    last_post['user_id']
               )
           )
         }
@@ -74,7 +77,9 @@ class ForemToThredded < ActiveRecord::Migration
         posts.values.group_by(&:user_id).each do |user_id, user_posts|
           user_detail = Thredded::UserDetail.create!(
               user_id:            user_id,
-              latest_activity_at: user_posts.max_by(&:created_at).created_at)
+              latest_activity_at: user_posts.max_by(&:created_at).created_at,
+              created_at:         now,
+              updated_at:         now)
           Thredded::UserDetail.reset_counters(user_detail.id, :topics, :posts)
         end
 
@@ -90,6 +95,7 @@ class ForemToThredded < ActiveRecord::Migration
   end
 
   def down
+    rename_column Thredded.user_class.table_name, :thredded_admin, :forem_admin
     [Thredded::Messageboard, Thredded::Topic, Thredded::Post, Thredded::UserDetail].each(&:delete_all)
   end
 end
