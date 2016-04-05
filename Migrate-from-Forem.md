@@ -9,12 +9,20 @@ require 'set'
 # * To be figured out: notifications
 class ForemToThredded < ActiveRecord::Migration
   def up
+    skip_callbacks = [
+        [Thredded::Post, :create, :after, :update_parent_last_user_and_timestamp],
+        [Thredded::PrivatePost, :create, :after, :update_parent_last_user_and_timestamp],
+        [Thredded::Post, :commit, :after, :notify_at_users],
+        [Thredded::PrivatePost, :commit, :after, :notify_at_users],
+    ]
     begin
       # Disable all timestamp handling
       ActiveRecord::Base.record_timestamps = false
       # Rails 4.1 has .no_touching, but 4.0 does not
       original_touch = ActiveRecord::Base.instance_method(:touch)
       ActiveRecord::Base.send(:define_method, :touch) { |*| }
+      # Disable callbacks to avoid creating notifications and performing unnecessary updates
+      skip_callbacks.each { |(klass, *args)| klass.skip_callback(*args) }
 
       forem_data = %i(
         categories forums groups memberships moderator_groups 
@@ -91,6 +99,8 @@ class ForemToThredded < ActiveRecord::Migration
       # Re-enable timestamp handling
       ActiveRecord::Base.record_timestamps = true
       ActiveRecord::Base.send(:define_method, :touch, original_touch)
+      # Re-enable callbacks
+      skip_callbacks.each { |(klass, *args)| klass.set_callback(*args) }
     end
   end
 
