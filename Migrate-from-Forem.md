@@ -1,4 +1,11 @@
-**This is a work-in-progress**
+Run the migration below to copy all the Forem data to Thredded.
+
+Note that this migration:
+* Does not destroy the Forem data, but it will rename your users' table `forem_admin` column to `thredded_admin`.
+* Does not copy categories. In Forem the categories are site-wide, but in Thredded they are per-messageboard.
+* Does not copy notification preferences.
+
+Running `db:migrate:down` will simply delete all Thredded data and rename the admin column back to `forem_admin`, so you can rollback easily.
 
 ```ruby
 require 'set'
