@@ -1,4 +1,4 @@
-Basecamp's Trix is a simple and straightforward HTML editor ideal for creating markup suitable for a forum. Here are the steps for getting Trix enabled in your Thredded forum:
+Basecamp's Trix is a simple and straightforward HTML editor ideal for creating forum markup. Here are the steps for getting Trix enabled in your Thredded forum:
 
 * Install [Trix](https://github.com/basecamp/trix).
 * Add a Trix editor in the _after_content partial
