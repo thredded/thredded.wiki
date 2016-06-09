@@ -85,7 +85,7 @@ class ForemToThredded < ActiveRecord::Migration
               name:        f['name'],
               description: f['description'],
               slug:        f['slug'],
-              messageboard_group_id: messageboard_groups[f['category_id']],
+              messageboard_group_id: messageboard_groups[f['category_id']].try(:id),
               created_at:  now,
               updated_at:  now
           )
