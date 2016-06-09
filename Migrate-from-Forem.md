@@ -164,3 +164,10 @@ class ForemToThredded < ActiveRecord::Migration
   end
 end
 ```
+
+You might also want to set up URL redirection from old Forem URLs to the new thredded URLs.
+
+```ruby
+# Assuming Thredded is mounted at /forum, and so was Forem.
+get '/forum/:messageboard/topics/:topic' => redirect('/forum/%{messageboard}/%{topic}')
+```
