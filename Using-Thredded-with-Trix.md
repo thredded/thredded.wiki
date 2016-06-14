@@ -21,3 +21,5 @@ Basecamp's Trix is a simple and straightforward HTML editor ideal for creating f
 ````
 
 That's pretty much it. Refer to the Trix documentation to check out drag-and-drop image uploading and other cool features. If you're interested in embedding YouTube videos, note that the YouTube pipeline currently used by Thredded will not embed YouTube links within element tags as rendered by Trix. See [this pull request](https://github.com/st0012/html-pipeline-youtube/pull/5) for a solution.
+
+Looking for other options? [This issue](https://github.com/thredded/thredded/issues/312) discusses other possibilities.
