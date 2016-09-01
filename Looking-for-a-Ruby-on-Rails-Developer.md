@@ -1,1 +1,0 @@
-I am looking for a Ruby on Rails Developer for one my clients located in Downtown Montreal. Must work on-site and must have be legally able to work in Canada. Great company, great benefits including stock-options. Email me your CV/Resume to michelle@newfoundrecruiting.com with the title "RUBY ON RAILS DEVELOPER" 
