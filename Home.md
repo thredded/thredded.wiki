@@ -6,4 +6,4 @@ Welcome to the thredded wiki!
 
 ## FAQ
 
-* [[How to prevent all access to anonymous users?]]
+* [[How do I prevent all access to anonymous users?]]
