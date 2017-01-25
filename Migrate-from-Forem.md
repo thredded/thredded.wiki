@@ -21,9 +21,7 @@ class ForemToThredded < ActiveRecord::Migration
       # Disable callbacks to avoid creating notifications and performing unnecessary updates
       skip_callbacks.each { |(klass, *args)| klass.skip_callback(*args) }
       ActiveRecord::Base.no_touching do
-        transaction do
-          copy_data
-        end
+        copy_data
         rename_column Thredded.user_class.table_name, :forem_admin, :thredded_admin
       end
     ensure
