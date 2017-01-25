@@ -107,6 +107,7 @@ class ForemToThredded < ActiveRecord::Migration
               locked:           t['locked'],
               created_at:       t['created_at'],
               updated_at:       last_post['created_at'],
+              last_post_at:     last_post['created_at'],
               last_user_id:     last_post['user_id'],
               moderation_state: thredded_moderation_state(t['state'])
           )
