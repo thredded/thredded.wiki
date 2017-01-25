@@ -1,11 +1,18 @@
 Basecamp's Trix is a simple and straightforward HTML editor ideal for creating forum markup. Here are the steps for getting Trix enabled in your Thredded forum:
 
 * Install [Trix](https://github.com/basecamp/trix).
-* Add a Trix editor in the _after_content partial
-````
-# views/thredded/post_common/form/_after_content.haml
-%trix-editor(input="#{form.object_name}_content")
-````
+
+* Add a Trix editor to the post form view hook in the Thredded initializer:
+
+```ruby
+# config/initializers/thredded.rb
+Rails.application.config.to_prepare do
+  Thredded.view_hooks.post_form.content_text_area.config.after do |form|
+    content_tag 'trix-editor', '', input: "#{form.object_name}_content"
+  end
+end
+```
+
 * Hide the default textarea control via css. Use zero opacity and height so as to not break the form validations.
 ````
 // Your sass file with thredded overrides
