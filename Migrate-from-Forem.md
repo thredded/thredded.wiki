@@ -24,6 +24,7 @@ class ForemToThredded < ActiveRecord::Migration
         transaction do
           copy_data
         end
+        rename_column Thredded.user_class.table_name, :forem_admin, :thredded_admin
       end
     ensure
       # Re-enable timestamp handling
@@ -150,8 +151,6 @@ class ForemToThredded < ActiveRecord::Migration
     boards.each { |_k, v| Thredded::Messageboard.reset_counters(v.id, :topics, :posts) }
     topics.each { |_k, v| Thredded::Topic.reset_counters(v.id, :posts) }
     user_details.each { |v| Thredded::UserDetail.reset_counters(v.id, :topics, :posts) }
-
-    rename_column Thredded.user_class.table_name, :forem_admin, :thredded_admin
   end
 
   THREDDED_MODERATION_STATES = {
