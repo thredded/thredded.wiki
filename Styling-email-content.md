@@ -58,9 +58,10 @@ hr {
     td {
       border: $thredded-base-border;
       text-align: left;
-      padding: 0;
+      padding: $thredded-small-spacing;
       > aside.onebox {
         margin-bottom: 0;
+        padding: 0;
       }
     }
   }
