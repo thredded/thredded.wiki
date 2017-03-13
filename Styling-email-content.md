@@ -62,6 +62,8 @@ hr {
       > aside.onebox {
         margin-bottom: 0;
         padding: 0;
+        border: 0;
+        box-shadow: none;
       }
     }
   }
