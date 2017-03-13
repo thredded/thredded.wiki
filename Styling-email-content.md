@@ -72,6 +72,17 @@ hr {
 ```
 
 
+Thredded initializer (`config/initializers/thredded.rb`):
+
+```ruby
+Rails.application.config.to_prepare do
+  Thredded::BaseMailer.class_eval do
+    include Roadie::Rails::Automatic
+    layout 'mailer'
+  end
+end
+```
+
 Roadie initializer (`config/initializers/roadie.rb`):
 
 ```ruby
