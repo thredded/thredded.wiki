@@ -1,4 +1,4 @@
-First, in an initializer, allow `warden` to be used with `ActionController::Renderer` ([more information](http://blog.bigbinary.com/2016/01/08/rendering-views-outside-of-controllers-in-rails-5.html)):
+First, in an initializer, allow `warden` in `ActionController::Renderer` ([more information](http://blog.bigbinary.com/2016/01/08/rendering-views-outside-of-controllers-in-rails-5.html)):
 
 ```ruby
 # config/initializers/application_controller_renderer.rb
