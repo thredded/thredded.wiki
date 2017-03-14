@@ -1,6 +1,6 @@
 Here is how you can use [roadie-rails](https://github.com/Mange/roadie-rails) to style the emails.
 
-First, the email template (`app/views/layouts/email.html.erb`):
+First, the email template (`app/views/layouts/mailer.html.erb`):
 
 ```erb
 <!DOCTYPE html>
@@ -28,7 +28,7 @@ Application mailer (`app/mailers/application_mailer.rb`):
 ```ruby
 class ApplicationMailer < ActionMailer::Base
   include Roadie::Rails::Automatic
-  layout 'email'
+  layout 'mailer'
 end
 ```
 
