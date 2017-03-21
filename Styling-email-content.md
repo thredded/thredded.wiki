@@ -1,5 +1,6 @@
 Here is how you can use [roadie-rails](https://github.com/Mange/roadie-rails) to style the emails.
-You can check out what these default styles look like [here](https://thredded.org/emails/en/thredded__post_mailer_preview-post_notification).
+
+Here is [a demo of what these styles look like](https://thredded.org/emails/en/thredded__post_mailer_preview-post_notification).
 
 First, the email template (`app/views/layouts/mailer.html.erb`):
 
