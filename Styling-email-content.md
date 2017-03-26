@@ -1,3 +1,5 @@
+**NB**: If you've created your app with [thredded_create_app](https://github.com/thredded/thredded_create_app) v0.1.12+, everything below has already been set up for you.
+
 Here is how you can use [roadie-rails](https://github.com/Mange/roadie-rails) to style the emails.
 
 Here is [a demo of what these styles look like](https://thredded.org/emails/en/thredded__post_mailer_preview-post_notification).
