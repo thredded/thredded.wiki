@@ -34,3 +34,5 @@ module ApplicationHelper
 
 end
 ```
+
+The options passed above are `deep_merged` with the defaults. If you'd like more control over the options, sub-class `Thredded::ContentFormatter` and override the protected `content_pipeline_options` method.
