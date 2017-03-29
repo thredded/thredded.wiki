@@ -5,9 +5,19 @@ First, whitelist the parts of `rack.env` required to identify the current user i
 ActionController::Renderer::RACK_KEY_TRANSLATION['warden'] ||= 'warden'
 ```
 
-Now you can render any Thredded partial like so:
+Now you can render any Thredded partial using `Thredded::ApplicationController.renderer`. For example:
 
 ```ruby
 <%= Thredded::ApplicationController.renderer.new(request.env)
       .render(partial: 'thredded/shared/nav') %>
+```
+
+If you do it in several places, define a helper method:
+
+```ruby
+# Render in the context of the Thredded engine
+# @return [String]
+def thredded_render(*args, **kwargs, &block)
+  Thredded::ApplicationController.renderer.new(request.env).render(*args, **kwargs, &block)
+end
 ```
