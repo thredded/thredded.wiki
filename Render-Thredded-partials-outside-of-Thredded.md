@@ -18,7 +18,7 @@ If you do it in several places, define a helper method:
 # Render in the context of the Thredded engine
 # @return [String]
 def thredded_render(*args, **kwargs, &block)
-  (@_thredded_renderer ||= Thredded::ApplicationController.renderer.new(request.env))
-    .render(*args, **kwargs, &block)
+  @_thredded_renderer ||= Thredded::ApplicationController.renderer.new(request.env)
+  @_thredded_renderer.render(*args, **kwargs, &block)
 end
 ```
