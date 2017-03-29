@@ -5,6 +5,7 @@ Welcome to the thredded wiki!
 * [[Migrate from Forem]]
 * [[Styling email content]]
 * [[Render Thredded partials outside of Thredded]]
+* [[Format content using Thredded Content Formatter]]
 
 ## FAQ
 
