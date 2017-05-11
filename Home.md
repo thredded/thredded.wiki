@@ -6,6 +6,7 @@ Welcome to the thredded wiki!
 * [[Styling email content]]
 * [[Render Thredded partials outside of Thredded]]
 * [[Format content using Thredded Content Formatter]]
+* [[Changing primary_key type for Thredded tables]]
 
 ## FAQ
 
