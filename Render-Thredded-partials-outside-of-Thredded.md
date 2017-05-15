@@ -23,4 +23,4 @@ def thredded_render(*args, **kwargs, &block)
 end
 ```
 
-Folks on rails 4 need to include the (backport_new_renderer)[https://github.com/brainopia/backport_new_renderer] for this method to work.
+Folks on rails 4 need to include the [backport_new_renderer](https://github.com/brainopia/backport_new_renderer) for this method to work.
