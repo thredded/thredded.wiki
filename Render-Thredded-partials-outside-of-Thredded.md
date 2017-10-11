@@ -8,7 +8,7 @@ ActionController::Renderer::RACK_KEY_TRANSLATION['warden'] ||= 'warden'
 Now you can render any Thredded partial using `Thredded::ApplicationController.renderer`. For example:
 
 ```ruby
-<%= Thredded::ApplicationController.renderer.new(request.env)
+<%= Thredded::ApplicationController.renderer.new(request.env.slice('warden'))
       .render(partial: 'thredded/shared/nav') %>
 ```
 
@@ -18,7 +18,7 @@ If you do it in several places, define a helper method:
 # Render in the context of the Thredded engine
 # @return [String]
 def thredded_render(*args, **kwargs, &block)
-  @_thredded_renderer ||= Thredded::ApplicationController.renderer.new(request.env)
+  @_thredded_renderer ||= Thredded::ApplicationController.renderer.new(request.env.slice('warden'))
   @_thredded_renderer.render(*args, **kwargs, &block)
 end
 ```
