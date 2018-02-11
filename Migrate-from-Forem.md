@@ -7,7 +7,7 @@ Running `db:migrate:down` will delete all Thredded data and rename the admin col
 
 ```ruby
 # Copy Forem data to Thredded
-class ForemToThredded < ActiveRecord::Migration[5.1]
+class ForemToThredded < ActiveRecord::Migration[5.2]
   def up
     skip_callbacks = [
         [Thredded::Post, :commit, :after, :update_parent_last_user_and_time_from_last_post],
