@@ -8,7 +8,7 @@ Basecamp's Trix is a simple and straightforward HTML editor ideal for creating f
 # config/initializers/thredded.rb
 Rails.application.config.to_prepare do
   Thredded.view_hooks.post_form.content_text_area.config.after do |form|
-    content_tag 'trix-editor', '', input: "#{form.object_name}_content"
+    content_tag 'trix-editor', '', input: "#{form[:form].object_name}_content"
   end
 end
 ```
