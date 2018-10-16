@@ -42,3 +42,5 @@ img.emoji {
 }
 ```
 
+<img title=":smile:" alt="😄" width="24" height="24" src="https://twemoji.maxcdn.com/2/svg/1f604.svg" class="emoji">
+
