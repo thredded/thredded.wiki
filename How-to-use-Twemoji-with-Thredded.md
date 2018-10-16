@@ -2,13 +2,19 @@ Setting up Twemoji with Thredded is simple.
 
 First, add the [twemoji](https://github.com/twitter/twemoji) gem to your Gemfile.
 
+```ruby
+gem 'twemoji'
+```
+
 Then, create a pipeline filter:
 
 ```ruby
 # lib/html_pipeline_twemoji.rb
 require 'twemoji'
+require 'twemoji/svg'
 require 'html/pipeline/filter'
- class HTMLPipelineTwemoji < ::HTML::Pipeline::Filter
+
+class HTMLPipelineTwemoji < HTML::Pipeline::Filter
   def call
     Twemoji.parse(doc, file_ext: 'svg', class_name: 'emoji')
   end
@@ -20,6 +26,7 @@ Then, add this filter to Thredded content pipeline:
 ```ruby
 # config/initializers/thredded.rb
 require 'html_pipeline_twemoji'
+
 Thredded::ContentFormatter.after_markup_filters.insert(1, HTMLPipelineTwemoji)
 ```
 
