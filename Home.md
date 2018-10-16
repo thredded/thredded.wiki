@@ -11,3 +11,4 @@ Welcome to the thredded wiki!
 ## FAQ
 
 * [[How do I prevent all access to anonymous users?]]
+* [[How to use Twemoji with Thredded]]
