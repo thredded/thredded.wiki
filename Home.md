@@ -12,4 +12,4 @@ Welcome to the thredded wiki!
 
 * [[How do I prevent all access to anonymous users?]]
 * [[How to use Twemoji with Thredded]]
-* [[RailsAdmin tips and tricks]]
+* [[Thredded and RailsAdmin]]
