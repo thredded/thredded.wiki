@@ -194,9 +194,8 @@ Thredded::TopicsController.class_eval do
   end
 
 end
-
+```
 
 The full list of changes I made to my application to integrate Thredded and make it multi-tenant are at [this pull request](https://github.com/benwbrum/fromthepage/pull/3345/files)
 
-Many thanks to the folks running Thredded
-```
+Many thanks to the folks running Thredded.
